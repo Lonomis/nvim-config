@@ -12,15 +12,15 @@ Week 1 review 2
 3. wc -l <~/projects/c-practice/notes/ssh-files.txt
 4. head -3 <~/projects/c-practice/notes/ssh-files.txt
 5. find ~/projects -type f -name '*.md'
-6. f=~/projects/c-practice/notes/day3.md && date >> $f && cat $f
+6. f="~/projects/c-practice/notes/day3.md" && date >> $f && cat $f
 
 Difference explanation
 1. > and >>
-    Both are direction operators. 
+    Both are redirection operators. 
     > direct previous command output to the file. Overwrite existing file content with new content.
     >> direct previous command output to the file. Appending existing file content with new content.
 2. | and &&
-    Bote are control operators.
+    Both are control operators.
     | pass an output from previos command as input to next command. 
     Example ls | head -3 
         ls command return list of file / directory on current directory then pass to head -3 to get top 3 lines of 
