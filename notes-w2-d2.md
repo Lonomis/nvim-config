@@ -1,5 +1,5 @@
 Week 1 review 1
-1. mkdir ~/projects/c-practice/{src,notes,build}
+1. mkdir -p ~/projects/c-practice/{src,notes,build}
 2. cd ~/projects/c-practice/src && cd ../notes
 3. touch day{1..3}.md
 4. cp day1.md ../build && mv ../build/day1.md ../build/test.md
