@@ -6,5 +6,9 @@ Why cd must be a shell built-in?
 
   If you have to write a shell script that involve changing directory, you have to source your script to make it work on your current shell.
 
+Correction: It is not another shell. It is a child process.
+
 What exit status 0 means?
   Exit status means when the command is executed successfully. For non-zero, it means the result of the command is fail.
+
+Suggestion: 0 means success. Any other number is fail. Can check the exit status with $?.

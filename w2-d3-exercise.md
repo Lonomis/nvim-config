@@ -1,16 +1,24 @@
 Exercise 1:
 
-3. Every device on a network needs an address. IPv4 addresses look like 192.168.1.10 and give about four billion combinations, which turned out not to be enough.
+1. The Internet began as a small research network in the late 1960s. Its designers wanted computers at different universities to share data, even if some links between them failed.
 
-6. A router connects different networks together. Your home router links your local network to your internet provider and decides where each packet should go next.
+2. The key idea was packet switching. Instead of holding one fixed line open, a message is cut into small packets, and each packet finds its own way to the destination.
 
-9. UDP is the simpler cousin of TCP. It sends packets without checking that they arrive, which is perfect for video calls and games where speed matters more.
+4. IPv6 fixes the shortage with 128-bit addresses. It is slowly replacing IPv4, but most home networks still use both side by side.
 
-12. Building your own router ties all of these ideas together. You will configure addresses, DNS, NAT and firewall rules yourself, and see each layer working.
+5. Humans prefer names to numbers, so DNS was invented. It works like a phone book, turning a name such as example.com into an IP address.
+
+7. Inside a home, NAT lets many devices share one public IP address. The router keeps a table of which inside device started each connection.
+
+8. TCP makes delivery reliable. It numbers the packets, asks for missing ones again, and puts everything back in the right order.
+
+10. Ports let one computer run many network services at once. A web server usually listens on port 443, and SSH listens on port 22.
+
+11. A firewall decides which packets may pass. On Linux, tools like nftables let you write rules that allow, drop or forward traffic.
 
 the key used
 
-dap.jj..jj..
+jjjjdapjjjj.jjjj.jjjj.
 
 #!/bin/bash
 # total how many files each user owns
@@ -31,4 +39,4 @@ first part (From count --> total)
 
 second part (From name --> user)
 move the cursor to the word "name" then
-*cgnuser<C-c>....
+*cgnuser<Esc>....
