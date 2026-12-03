@@ -31,7 +31,7 @@ for f in /home/$user/*; do
 done
 echo "$user has $total files"
 echo "account check: $total"
-# the user above is only an example
+# the name above is only an example
 
 the key used
 first part (From count --> total)
@@ -39,4 +39,4 @@ first part (From count --> total)
 
 second part (From name --> user)
 move the cursor to the word "name" then
-*cgnuser<Esc>....
+*cgnuser<Esc>...n
