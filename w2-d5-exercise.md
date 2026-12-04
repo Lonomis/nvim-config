@@ -13,15 +13,9 @@ a : change to insert mode and put the cursor to the last end of the word that cu
  is : type in ' is '
 <ESC> : change to normal mode
 f, : find ',' in the line
-l : to shift the cursor to the right one space
-v : change to visual mode
-e : go to the end of the word
-d : delete and put it into the register
-a : change to insert mode and put the cursor to the last end of the word that cursor position on
-<backspace> : delete ','
-<ESC> : change to normal mode
-p : paste the word that got delete with key 'd'
-a : change to insert mode and put the cursor to the last end of the word that cursor position on
+r : replace mode
+ : to replace ',' with space
+A : move cursor to the end of the line and change to insert mode
 \n"); : type in '\n");'
 <ESC> : change to normal mode
 j : move cursor down 1 line
@@ -36,12 +30,10 @@ press 5@@ to replay the last macro played 5 times
 the key used in exercise 4 week 2 day 5
 
 open main.c with nvim and press :vsplit helpers. to open helpers.c file in a splitting window vertically.
-go to helpers.c using key <Ctrl + w> + w and press <Shift + v> to enter Visual Line mode
-Select all the line of function greet.
-Press "ay to yank the selected line and register in to register name 'a'
+go to helpers.c using key <Ctrl + w> + w
+Select function Greet in helpers.c
+Press "ayap to yank the selected line and register in to register name 'a'
 Press <Ctrl + w> + w to move the focus to main.c file.
-Move the cursor to line with greet("Golf");
-Press capital O to open the line above the cursor and change to insert mode
-Press <ESC> to go into normal mode
+Move the cursor to line above int main(void) {
 Press "ap to paste the value from register a into the line with cursor
 
