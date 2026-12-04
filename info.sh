@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-echo "Hello, ${1:-$(whoami)}!"
-echo "Today is $(date)"
-echo "You are in: $(pwd)"
-echo "Files here: $(ls | wc -l)"
+echo "Hi ${1:-$(whoami)}!"
+echo "Today date is $(date)"
+echo "We are in $(pwd)"
+echo "Files here are $(ls | wc -l)"
