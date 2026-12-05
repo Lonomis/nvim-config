@@ -1,14 +1,14 @@
 To generate SSH Key
 
 Command:
-ssh-keygen -T ed25519 -C "<Your key comment>" -f "<key file name>"
+ssh-keygen -t ed25519 -C "<Your key comment>" -f "<key file name>"
 
 ssh-keygen : command to create SSH key
--T : flag for type
+-t : flag for type
 ed25519 : key type ed25519
 -C : flag for comment
 "<Your key comment>" : Comment of your key
--f : Name of your file key [Default is ~/.ssh/id_<key type>] 
+-f : Name of your file key. This takes full file path.[Default is ~/.ssh/id_<key type>]
 
 After that, your ssh key will be generated inside your selected folder.
 [Default folder is ~/.ssh]
@@ -30,5 +30,6 @@ To connect to your github. You have to add public key with your github first.
 Then try connect it from your shell with command:
 
 ssh -T git@github.com
-Then type yes when prompt
-Now you have connected to Github throuh SSH
+Then type yes when prompt whether you trust GitHub's server fingerprint the first time you connect.
+Then it will save the fingerprint to ~/.ssh/knwon_hosts
+Now you have connected to Github through SSH
