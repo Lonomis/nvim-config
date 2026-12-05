@@ -38,8 +38,8 @@ Now you have connected to Github through SSH
 [NOTE] If you have name your key file to some value other than the default value, you have to specify it in the command line or ssh config file (whether in your user profile (~/.ssh/config) or system-wide (/etc/ssh/ssh_config).
 The file must contains
 Host <Target host that you want to connect to (in this case is github.com)>
-IdentityFile <Your key full filepath>
-IdentityFile <Your key full filepath2>
-IdentityFile ...
+    IdentityFile <Your key full filepath>
+    IdentityFile <Your key full filepath2>
+    IdentityFile ...
 
 The reason for this is to make the system find the identity from the specified file too or else it will look for the default file.
