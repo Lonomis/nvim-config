@@ -19,18 +19,18 @@ for file in "$folder"/*.pub; do
 done
 
 for prifile in "${keyprifile[@]}"; do 
+  warn=""
   keyfilename=${prifile##*/}.pub
   pubkeycontent=$(cat "$folder/$keyfilename")
   keycolumn=$(echo "$pubkeycontent" | cut -d " " -f 1)
-  keycomment=$(echo "$pubkeycontent" | cut -d " " -f 3-) 
-  keypermission=$(stat -c %a "$prifile")
-  
-  if [ "$keypermission" != "600" ]; then
-    warn="warning: key is not permitted"
-  fi
+  keycomment=$(echo "$pubkeycontent" | cut -d " " -f 3-)   
 
   if [ -f "$prifile" ]; then
     privatekeyfound="yes" 
+    keypermission=$(stat -c %a "$prifile")
+    if [ "$keypermission" != "600" ]; then
+      warn="warning: permission are $keypermission, should be 600"
+    fi
   else
     privatekeyfound="no"
   fi
