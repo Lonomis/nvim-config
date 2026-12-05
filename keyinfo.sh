@@ -29,7 +29,7 @@ for prifile in "${keyprifile[@]}"; do
     privatekeyfound="yes" 
     keypermission=$(stat -c %a "$prifile")
     if [ "$keypermission" != "600" ]; then
-      warn="warning: permission are $keypermission, should be 600"
+      warn="warning: permissions are $keypermission, should be 600"
     fi
   else
     privatekeyfound="no"
