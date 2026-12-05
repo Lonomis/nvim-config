@@ -31,5 +31,14 @@ Then try connect it from your shell with command:
 
 ssh -T git@github.com
 Then type yes when prompt whether you trust GitHub's server fingerprint the first time you connect.
-Then it will save the fingerprint to ~/.ssh/knwon_hosts
+Then it will save the fingerprint to ~/.ssh/known_hosts
+You will get message Hi "<Your github username>! You've successfully authenticated, but Github does not provide shell access."
 Now you have connected to Github through SSH
+
+[NOTE] If you have name your key file to some value other than the default value, you have to specify it in the command line or ssh config file (wheter in your user profile (~/.ssh/config) or system-wide (/etc/ssh/ssh_config).
+The file must contains
+IdentityFile <Your key full filepath>
+IdentityFile <Your key full filepath2>
+IdentityFile ...
+
+The reason for this is to make the system find the identity from the specified file too or else it will look for the default file.
