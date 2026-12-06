@@ -3,7 +3,7 @@
 declare -i dryRun
 
 if [[ "$1" == "-n" ]]; then (( dryRun++ )); shift; fi
-if [ "$#" -lt 3 ]; then echo "Argument is lesser than 3" >&2; exit 1; fi
+if [ "$#" -ne 3 ]; then echo "Argument is lesser than 3" >&2; exit 1; fi
 
 folder="$1"
 oldExt="$2"
@@ -21,7 +21,7 @@ for file in "${folder}"/*; do
   fileNewExt="${fileWithoutExt}.$newExt"
 
   if [[ "$fileExt" == "$oldExt" ]]; then
-    if [ -f "${folder}/${fileNewExt}" ]; then echo "${fileNewExt} is already exists" >&2; continue; fi
+    if [ -e "${folder}/${fileNewExt}" ]; then echo "${fileNewExt} is already exists" >&2; continue; fi
     if [[ "$dryRun" == "1" ]]; then echo "$fileName -> ${fileNewExt}"; continue; fi
     mv "$file" "${file%.*}.$newExt" && echo "${fileName} -> ${fileNewExt}";
   fi
