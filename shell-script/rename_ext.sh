@@ -4,7 +4,7 @@ argsMsg="Usage: $0 [-n] <folder> <old_ext> <new_ext>"
 declare -i dryRun
 
 if [[ "$1" == "-n" ]]; then (( dryRun++ )); shift; fi
-if [ "$#" -ne 3 ]; then echo "argsMsg" >&2; exit 1; fi
+if [ "$#" -ne 3 ]; then echo "$argsMsg" >&2; exit 1; fi
 
 folder="$1"
 oldExt="$2"
