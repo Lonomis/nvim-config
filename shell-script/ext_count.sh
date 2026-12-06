@@ -8,11 +8,17 @@ if [ ! -d "$folder" ]; then echo "${folder} is not a folder" >&2; exit 1; fi
 
 for file in "$folder"/*; do
   if [ ! -f "$file" ]; then continue; fi
-  if [[ "$file" == *.* ]]
-    then 
-      ((fileCount["${file##*.}"]++))
+  fileName="${file##*/}"
+  fileExt="${fileName##*.}"
+
+  if [[ "$fileName" == *.* ]]; then 
+    if [[ -n "$fileExt" ]]; then
+      (( fileCount["$fileExt"]++ ))
+    else
+      (( fileCount["no extension"]++ ))
+    fi
   else
-      ((fileCount["no extension"]++))
+    (( fileCount["no extension"]++ ))
   fi
 done
 
