@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+
+declare -i numArg
+dryRun=0
+
+if [ "$#" -lt 3 ]; then echo "Argument is lesser than 3" >&2; exit 1; fi
+
+folder="$1"
+oldExt="$2"
+newExt="$3"
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    -n|--dryrun) dryRun=1 ;;
+  esac 
+  shift
+done
+
+if [ ! -e "$folder" ]; then echo "${folder} does not exist" >&2; exit 1; fi
+if [ ! -d "$folder" ]; then echo "${folder} is not a directory" >&2; exit 1; fi
+
+for file in "${folder}"/*; do
+  if [[ "$file" != *.* ]]; then continue; fi
+  fileName="${file##*/}"
+  fileExt="${file##*.}"
+  fileWithoutExt="${fileName%.*}"
+  fileNewExt="${fileWithoutExt}.$newExt"
+
+  if [[ "$fileExt" == "$oldExt" ]]; then
+    if [ -f "${fileNewExt}" ]; then echo "${fileNewExt} is already exists" >&2; continue; fi
+    if [[ "$dryRun" == "1" ]]; then echo "$fileName -> ${fileNewExt}"; continue; fi
+    mv "$file" "${file%.*}.$newExt" && echo "${fileName} -> ${fileNewExt}";
+  fi
+done
