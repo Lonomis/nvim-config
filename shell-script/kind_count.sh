@@ -10,6 +10,7 @@ if [[ ! -d "$folder" ]]; then echo "Not a directory: ${folder}" >&2; exit 1; fi
 
 for file in "${folder}"/*; do
   if [[ -d "$file" ]]; then continue; fi
+  if [[ ! -f "$file" ]]; then continue; fi
   (( totalFile++ ))
   
   fileName="${file##*/}"
@@ -19,7 +20,7 @@ for file in "${folder}"/*; do
     *.sh) (( kindCount["script"]++ )) ;;
     *.md) (( kindCount["notes"]++ )) ;;
     *.bak) (( kindCount["backup"]++ )) ;;
-    *) (( kindCount["other"]++ )); otherFiles+="${fileName}"; ;;
+    *) (( kindCount["other"]++ )); otherFiles+=("${fileName}"); ;;
   esac
   
 done
