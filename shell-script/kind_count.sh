@@ -8,6 +8,8 @@ otherFiles=()
 
 if [[ ! -d "$folder" ]]; then echo "Not a directory: ${folder}" >&2; exit 1; fi
 
+totalFile=0
+
 for file in "${folder}"/*; do
   if [[ -d "$file" ]]; then continue; fi
   if [[ ! -f "$file" ]]; then continue; fi
