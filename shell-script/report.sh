@@ -12,14 +12,14 @@ objectCount["Scripts"]=0
 . "${loggingFile}"
 
 if [[ -z "$folder" ]]; then log_err "Usage: ${scriptName} DIR..."; exit 1; fi
-if [[ ! -e "$folder" ]]; then log_err "Not a directory: ${folder}"; exit 1; fi
+if [[ ! -d "$folder" ]]; then log_err "Not a directory: ${folder}"; exit 1; fi
 
 log_info "Report for ${folder}"
 
 for object in "${folder}"/*; do
   if [[ -f "${object}" ]]; then 
     (( objectCount["Files"]++ ))
-   fileName="${object##/*}" 
+   fileName="${object##*/}" 
    ext="${fileName##*.}"
 
    if [[ "${ext}" == "sh" ]]; then
