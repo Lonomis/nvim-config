@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 declare -i probCount
+probCount=0
 
 folder=${1:-$HOME/.ssh}
 checkingObject=""
@@ -30,7 +31,7 @@ fi
 echo "${checkingObject}	${permission}	${owner}	${result}"
 
 for object in "${folder}"/*; do  
-  if [[ -d "${object}" ]]; then continue; fi
+  if [[ ! -f "${object}" ]]; then continue; fi
 
   checkingObject="${object##*/}"
   fileStat=$(stat -c "%a %U" "${object}")
@@ -52,7 +53,7 @@ for object in "${folder}"/*; do
   echo "${checkingObject}	${permission}	${owner}	${result}" 
 done
 
-if [[ "${probCount}" > "0" ]]; then 
+if [[ "${probCount}" -gt "0" ]]; then 
   echo "${probCount} problem(s) found" >&2; 
   exit 2;
 else 
