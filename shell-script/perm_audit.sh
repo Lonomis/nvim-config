@@ -30,12 +30,13 @@ fi
 echo "${checkingObject}	${permission}	${owner}	${result}"
 
 for object in "${folder}"/*; do  
+  if [[ -d "${object}" ]]; then continue; fi
 
   checkingObject="${object##*/}"
   fileStat=$(stat -c "%a %U" "${object}")
   permission=$(echo "${fileStat}" | cut -d " " -f 1)
   owner=$(echo "${fileStat}" | cut -d " " -f 2)
-  ext="${checkingObject#*.}"
+  ext="${checkingObject##*.}"
 
   if [[ "${ext}" == "pub" ]]; then
     result="ok (public file)"
@@ -55,6 +56,6 @@ if [[ "${probCount}" -gt "0" ]]; then
   echo "${probCount} problem(s) found" >&2; 
   exit 2;
 else 
-  echo "All good"; exit 1;
+  echo "All good"; exit 0;
 fi
 
