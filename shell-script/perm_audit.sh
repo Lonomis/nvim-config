@@ -20,7 +20,7 @@ fileStat=$(stat -c "%a %U" "${folder}")
 permission=$(echo "${fileStat}" | cut -d " " -f 1)
 owner=$(echo "${fileStat}" | cut -d " " -f 2)
 
-if [[ "${permission}" -eq "700" ]]; then
+if [[ "${permission}" == "700" ]]; then
   result="ok"
 else
   result="FIX (should be 700)"
@@ -42,7 +42,7 @@ for object in "${folder}"/*; do
     result="ok (public file)"
   elif [[ "${checkingObject}" == "known_hosts" || "${checkingObject}" == "config" ]]; then
     result="ok (public file)"
-  elif [[ "${permission}" -ne "600" ]]; then
+  elif [[ ! "${permission}" == "600" ]]; then
     result="FIX (should be 600)"
     (( probCount++ ))
   else
@@ -52,7 +52,7 @@ for object in "${folder}"/*; do
   echo "${checkingObject}	${permission}	${owner}	${result}" 
 done
 
-if [[ "${probCount}" -gt "0" ]]; then 
+if [[ "${probCount}" > "0" ]]; then 
   echo "${probCount} problem(s) found" >&2; 
   exit 2;
 else 
