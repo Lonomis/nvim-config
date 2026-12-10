@@ -2,5 +2,7 @@
 
 folder=${1:-$(pwd)}
 
-find "${folder}" -type f -name "*.*" | rev | cut -d "." -f 1 | rev | sort | uniq -c
+if [[ ! -d "${folder}" ]]; then echo "Not a valid directory: ${folder}">&2; exit 1; fi
+
+find "${folder}" -maxdepth 1 -type f -name "[!.]*.*" | rev | cut -d "." -f 1 | rev | sort -rn | uniq -c
 
