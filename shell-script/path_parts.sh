@@ -3,14 +3,18 @@
 numArgs="$#"
 scriptName="$0"
 
-if [[ "$numArgs" -eq "0" ]]; then echo "Usage: ${scriptName} PATH...">&2; exit 1; fi
+if [[ "$numArgs" -eq "0" ]]; then echo "Usage: ${scriptName##*/} PATH...">&2; exit 1; fi
 
 while [[ "${#}" -ne "0" ]]; do
   
   file="${1##*/}"
 
   if [[ ${1} = */* ]]; then 
-    folder="${1%/*}"  
+    if [[ ${1} = /* ]]; then
+      folder="/"
+    else
+      folder="${1%/*}"  
+    fi
   else
     folder="."
   fi
@@ -20,7 +24,7 @@ while [[ "${#}" -ne "0" ]]; do
   else
     ext="none"
   fi
-
-  echo "${1} -> folder: ${folder} name: ${file} ext: ${ext}"
+  
+  echo "${1} -> folder: ${folder}  name: ${file}  ext: ${ext}"
   shift
 done
