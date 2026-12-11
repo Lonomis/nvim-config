@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 numArgs="$#"
-scriptName="$0"
+scriptName="${0##*/}"
 missingNo=0
 
 if [[ "$numArgs" -eq "0" ]]; then echo "Usage: ${scriptName} PATH...">&2; exit 1; fi
