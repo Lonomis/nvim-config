@@ -24,8 +24,8 @@ Why:
 
 # Quiz 4
 A loop over "$dir"/* must handle only real files, and not break in an empty folder.
-Test: -f
+Test: -! f
 Why:
-  -f check if a target path is a file.
+  -! f check if a target path is not a file. Then skip that loop to filter out anything that is not a file.
   -e check if a target path is already exists whether it is a file or directory.
   -d check if a target path is a directory.
