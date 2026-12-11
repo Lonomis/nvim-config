@@ -30,7 +30,7 @@ while [[ "$#" -ne "0" ]]; do
 done
 
 if [[ $missingNo -ne "0" ]]; then
-  echo "${missingNo} missing">&1
+  echo "${missingNo} missing">&2
   exit 3
 else
   exit 0
