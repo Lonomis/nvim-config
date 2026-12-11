@@ -27,7 +27,7 @@ A loop over "$dir"/* must handle only real files, and not break in an empty fold
 Test: ! -f
 Why:
   -! f check if a target path is not a file. Then skip that loop to filter out anything that is not a file.
-  -! e check if a target path does not exists. Then empty folder is exists so this cannot catch that.
+  -! e check if a target path does not exists. It catches "$dir"/* when looping through an empty folder, but it will not catch a character device like /dev/null. 
   -! d check if a target path is not a directory. Not relevant. 
   (Note: when loop over an empty folder, "$dir"/* gives out "$dir"/* and its does not exists so if your requirement is to catch a real directory ! -d
   is a good way to catch it)
