@@ -21,12 +21,13 @@ fillHostLists() {
 fillHostLists "$@"
 
 for host in "${hostLists[@]}"; do
-  ttl=$(ping -c 1 -W 2 "${host}" 2>&1 | grep -oE "ttl=[0-9]*")
+  out=$(ping -c 1 -W 2 "${host}" 2>&1)
 
   if [[ "$?" -ne "0" ]]; then
     (( downCount++ ))
     printf "DOWN\t${host}\n"
   else
+    ttl=$(echo "$out" | grep -oE "ttl=[0-9]*")
     (( upCount++ ))
     printf "UP\t${host}\t${ttl}\n"
   fi
