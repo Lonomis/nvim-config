@@ -23,9 +23,9 @@ fillHostLists "$@"
 for host in "${hostLists[@]}"; do
   ttl=$(ping -c 1 -W 2 "${host}" 2>&1 | grep -oE "ttl=[0-9]*")
 
-  if [[ -z "${ttl}" ]]; then
+  if [[ "$?" -ne "0" ]]; then
     (( downCount++ ))
-    printf "DOWN\t${host}\t${ttl}\n"
+    printf "DOWN\t${host}\n"
   else
     (( upCount++ ))
     printf "UP\t${host}\t${ttl}\n"
@@ -34,7 +34,7 @@ done
 
 echo "${upCount} up, ${downCount} down"
 
-if [[ "${downCount}" != "0" ]]; then
+if [[ "${downCount}" -gt "0" ]]; then
   exit 1
 else
   exit 0
