@@ -10,10 +10,9 @@ while [[ "${#}" -ne "0" ]]; do
   file="${1##*/}"
 
   if [[ ${1} = */* ]]; then 
-    if [[ ${1} = /* ]]; then
+    folder="${1%/*}" 
+    if [[ -z ${folder} ]]; then
       folder="/"
-    else
-      folder="${1%/*}"  
     fi
   else
     folder="."
