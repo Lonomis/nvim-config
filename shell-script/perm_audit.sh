@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-. "$(dirname $0)/lib.sh" || exit 1;
+. "$(dirname "$0")/lib.sh" || exit 1;
 
 declare -i probCount
 probCount=0
