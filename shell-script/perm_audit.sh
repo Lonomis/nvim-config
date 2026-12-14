@@ -13,7 +13,17 @@ result=""
 if [[ ! -e "$folder" ]]; then echo "Not exists: ${folder}" >&2; exit 1; fi
 if [[ ! -d "$folder" ]]; then echo "Not a directory: ${folder}" >&2; exit 1; fi
 
+. $(dirname $0)/lib.sh
+
 echo "Checking ${folder}"
+
+printResult() { 
+  if [[ $1 =~ 'ok' ]]; then
+    echo "$2" 
+  else
+    log_warn "$2"	
+  fi
+}
 
 # Main folder line
 checkingObject="${folder##*/}"
@@ -28,7 +38,8 @@ else
   (( probCount++ ))
 fi
 
-echo "${checkingObject}	${permission}	${owner}	${result}"
+printResult "${result}" "${checkingObject}	${permission}	${owner}	${result}"
+# echo "${checkingObject}	${permission}	${owner}	${result}"
 
 for object in "${folder}"/*; do  
   if [[ ! -f "${object}" ]]; then continue; fi
@@ -50,7 +61,8 @@ for object in "${folder}"/*; do
     result="ok"
   fi
 
-  echo "${checkingObject}	${permission}	${owner}	${result}" 
+  printResult "${result}" "${checkingObject}	${permission}	${owner}	${result}"
+  # echo "${checkingObject}	${permission}	${owner}	${result}" 
 done
 
 if [[ "${probCount}" -gt "0" ]]; then 

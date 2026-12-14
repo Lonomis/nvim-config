@@ -1,38 +1,34 @@
 #!/usr/bin/env bash
 
-scriptName="$0"
-folder="$1"
-loggingFile=$(dirname "${scriptName}")"/lib.sh"
+folder=$(dirname "$0")
+argument="$1"
 
-declare -A objectCount
-objectCount["Files"]=0
-objectCount["Folders"]=0
-objectCount["Scripts"]=0
+files=0
+folders=0
+scripts=0
 
-. "${loggingFile}"
+. "$folder"/lib.sh
 
-if [[ -z "$folder" ]]; then log_err "Usage: ${scriptName} DIR"; exit 1; fi
-if [[ ! -d "$folder" ]]; then log_err "Not a directory: ${folder}"; exit 1; fi
+if [[ -z $1 ]]; then log_err "Usage: ${0##*/} ${1}">&2; exit 1; fi
+if [[ ! -d $1 ]]; then log_err "Not a directory: ${1}">&2; exit 1; fi
 
-log_info "Report for ${folder}"
+log_info "Report for ${1}"
 
-for object in "${folder}"/*; do
-  if [[ -f "${object}" ]]; then 
-    (( objectCount["Files"]++ ))
-   fileName="${object##*/}" 
-   ext="${fileName##*.}"
+for object in "${1}"/*; do
+  if [[ ! -e $object ]]; then continue; fi
+  
+  if [[ -d $object ]]; then (( folders++ )); continue; fi
+  if [[ -f $object ]]; then
+    objectName="${object##*/}"
+    fileExt="${objectName##*.}"
 
-   if [[ "${ext}" == "sh" ]]; then
-      (( objectCount["Scripts"]++ ))
-   fi
-  elif [[ -d "${object}" ]]; then
-    (( objectCount["Folders"]++ ))
+    (( files++ ));
+    if [[ $fileExt == "sh" ]]; then (( scripts++ )); continue; fi 
   fi
-
 done
 
-log_info "Files: ${objectCount["Files"]}"
-log_info "Folders: ${objectCount["Folders"]}"
-log_info "Scripts: ${objectCount["Scripts"]}"
+log_info "Files: $files"
+log_info "Folders: $folders"
+log_info "Scripts: $scripts"
 
-exit 0;
+exit 0

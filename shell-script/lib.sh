@@ -8,3 +8,6 @@ log_err() {
   echo "[ERR] ${1}">&2
 }
 
+log_warn() {
+  echo "[WARN] ${1}">&2
+}
