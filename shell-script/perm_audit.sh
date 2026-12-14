@@ -11,8 +11,8 @@ permission=""
 owner=""
 result=""
 
-if [[ ! -e "$folder" ]]; then log_err "Not exists: ${folder}" >&2; exit 1; fi
-if [[ ! -d "$folder" ]]; then log_err "Not a directory: ${folder}" >&2; exit 1; fi
+if [[ ! -e "$folder" ]]; then log_err "Not exists: ${folder}" ; exit 1; fi
+if [[ ! -d "$folder" ]]; then log_err "Not a directory: ${folder}" ; exit 1; fi
 
 log_info "Checking ${folder}"
 
@@ -63,7 +63,7 @@ for object in "${folder}"/*; do
 done
 
 if (( probCount > 0 )); then 
-  log_warn "${probCount} problem(s) found" >&2; 
+  log_warn "${probCount} problem(s) found" ; 
   exit 2;
 else 
   log_info "All good"; exit 0;
