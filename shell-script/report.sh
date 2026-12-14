@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 
-folder=$(dirname "$0")
+script_dir=$(dirname "$0")
 argument="$1"
 
 files=0
 folders=0
 scripts=0
 
-. "$folder"/lib.sh
+. "$script_dir/lib.sh" || exit 1
 
-if [[ -z $1 ]]; then log_err "Usage: ${0##*/} ${1}">&2; exit 1; fi
-if [[ ! -d $1 ]]; then log_err "Not a directory: ${1}">&2; exit 1; fi
+if [[ -z $argument ]]; then log_err "Usage: ${0##*/} DIR"; exit 1; fi
+if [[ ! -d $argument ]]; then log_err "Not a directory: $argument"; exit 1; fi
 
-log_info "Report for ${1}"
+log_info "Report for $argument"
 
 for object in "${1}"/*; do
   if [[ ! -e $object ]]; then continue; fi
@@ -23,7 +23,7 @@ for object in "${1}"/*; do
     fileExt="${objectName##*.}"
 
     (( files++ ));
-    if [[ $fileExt == "sh" ]]; then (( scripts++ )); continue; fi 
+    if [[ $fileExt == "sh" ]]; then (( scripts++ )); fi 
   fi
 done
 

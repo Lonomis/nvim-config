@@ -10,16 +10,16 @@ permission=""
 owner=""
 result=""
 
-if [[ ! -e "$folder" ]]; then echo "Not exists: ${folder}" >&2; exit 1; fi
-if [[ ! -d "$folder" ]]; then echo "Not a directory: ${folder}" >&2; exit 1; fi
+if [[ ! -e "$folder" ]]; then log_err "Not exists: ${folder}" >&2; exit 1; fi
+if [[ ! -d "$folder" ]]; then log_err "Not a directory: ${folder}" >&2; exit 1; fi
 
-. $(dirname $0)/lib.sh
+. "$(dirname $0)/lib.sh" || exit 1;
 
-echo "Checking ${folder}"
+log_info "Checking ${folder}"
 
 printResult() { 
-  if [[ $1 =~ 'ok' ]]; then
-    echo "$2" 
+  if [[ $1 == ok* ]]; then
+    log_info "$2" 
   else
     log_warn "$2"	
   fi
@@ -38,8 +38,7 @@ else
   (( probCount++ ))
 fi
 
-printResult "${result}" "${checkingObject}	${permission}	${owner}	${result}"
-# echo "${checkingObject}	${permission}	${owner}	${result}"
+printResult "${result}" "folder	${permission}	${owner}	${result}"
 
 for object in "${folder}"/*; do  
   if [[ ! -f "${object}" ]]; then continue; fi
@@ -54,7 +53,7 @@ for object in "${folder}"/*; do
     result="ok (public file)"
   elif [[ "${checkingObject}" == "known_hosts" || "${checkingObject}" == "config" ]]; then
     result="ok (public file)"
-  elif [[ ! "${permission}" == "600" ]]; then
+  elif [[ "${permission}" != "600" ]]; then
     result="FIX (should be 600)"
     (( probCount++ ))
   else
@@ -62,13 +61,12 @@ for object in "${folder}"/*; do
   fi
 
   printResult "${result}" "${checkingObject}	${permission}	${owner}	${result}"
-  # echo "${checkingObject}	${permission}	${owner}	${result}" 
 done
 
-if [[ "${probCount}" -gt "0" ]]; then 
-  echo "${probCount} problem(s) found" >&2; 
+if (( probCount > 0 )); then 
+  log_info "${probCount} problem(s) found" >&2; 
   exit 2;
 else 
-  echo "All good"; exit 0;
+  log_info "All good"; exit 0;
 fi
 
