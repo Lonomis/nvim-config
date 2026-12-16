@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+. "$(dirname "$0")/lib.sh" || exit 1
+
 numArgs="$#"
 hostLists=()
 upCount=0
@@ -21,15 +23,12 @@ fillHostLists() {
 fillHostLists "$@"
 
 for host in "${hostLists[@]}"; do
-  out=$(ping -c 1 -W 2 "${host}" 2>&1)
-
-  if [[ "$?" -ne "0" ]]; then
+  if $(is_up "$host"); then
+    (( upCount++ ))
+    printf "UP\t${host}\t$(get_ttl "$host")\n"
+  else
     (( downCount++ ))
     printf "DOWN\t${host}\n"
-  else
-    ttl=$(echo "$out" | grep -oE "ttl=[0-9]*")
-    (( upCount++ ))
-    printf "UP\t${host}\t${ttl}\n"
   fi
 done
 
