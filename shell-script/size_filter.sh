@@ -18,10 +18,8 @@ for object in "${1}"/*; do
   if [[ $size -gt $2 ]]; then
     printf 'BIG\t%s\t%d\n' "${object##*/}" "${size}"
     (( bigCount++ ))
-  else
-    continue
   fi
 done
 
-printf '%d of %d files are bigger than %d bytes' "${bigCount}" "${total}" "${2}"
+printf '%d of %d files are bigger than %d bytes\n' "${bigCount}" "${total}" "${2}"
 exit 0
