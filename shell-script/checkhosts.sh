@@ -23,12 +23,12 @@ fillHostLists() {
 fillHostLists "$@"
 
 for host in "${hostLists[@]}"; do
-  if $(is_up "$host"); then
+  if is_up "$host"; then
     (( upCount++ ))
-    printf "UP\t${host}\t$(get_ttl "$host")\n"
+    printf 'UP\t%s\t%s\n' "${host}" "$(get_ttl "$host")"
   else
     (( downCount++ ))
-    printf "DOWN\t${host}\n"
+    printf 'DOWN\t%s\n' "${host}"
   fi
 done
 
