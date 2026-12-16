@@ -24,9 +24,9 @@ get_ttl() {
   result="$?"
 
   if [[ $result -ne "0" ]]; then
-    exit 1
+    return 1
   else
-    echo "$(echo "$out" | grep -oE "ttl=[0-9]*")"
-    exit 0
+    echo "$out" | grep -oE "ttl=[0-9]+"
+    return 0
   fi
 }
