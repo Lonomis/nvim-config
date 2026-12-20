@@ -17,6 +17,8 @@ my_iface() {
 
 my_ip() {
   local ip
+  local ipINET
+
   ipINET=$(ip a show "$1" | grep -o 'inet [0-9.]*')
   ip=${ipINET#inet }
   
