@@ -35,7 +35,7 @@ gateway_mac() {
 host_ip() {
 
   if ping -c 1 "$1" >/dev/null 2>/dev/null; then
-    echo $(ping -c 1 "${1}" | grep -oE '[0-9]{3}\.[0-9]{3}\.[0-9]{3}\.[0-9]{3}' | uniq)
+    echo $(ping -c 1 "${1}" | grep -oE '[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}' | uniq)
     return 0
   else
     echo $(ping -c 1 "${1}")>&2;
@@ -47,24 +47,32 @@ numArgs="$#"
 scriptName="$0"
 gatewayIP=$(gateway_ip)
 
-if [[ $# -eq "0" ]]; then echo "Usage: ${0##*/} HOST">&2; exit 1; fi
+if [[ $# -eq "0" ]]; then echo "Usage: ${0##*/} HOST...">&2; exit 1; fi
 if ! gateway_mac "$gatewayIP" >/dev/null ; then exit 1; fi
-if ! host_ip "$1" >/dev/null; then exit 1; fi
+  
+printf "=======================================================\n"
 
-gatewayMac=$(gateway_mac "$gatewayIP")
-myMac=$(my_mac $(my_iface))
-myIP=$(my_ip $(my_iface))
-hostIP=$(host_ip "$1")
+while [[ $# -ne "0" ]]; do
 
-printf "First frame for a request to %s\n" "$1"
-printf "\n"
-printf "L2 Data Link\tsrc MAC\t%s\t(maker prefix %s)\n" "${myMac}" "${myMac:0:8}"
-printf "            \tdst MAC\t%s\t(gateway %s,maker prefix %s)\n" "${gatewayMac}" "${gatewayIP}" "${gatewayMac:0:8}"
-printf "L3 Network  \tsrc IP\t%s\n" "${myIP}" 
-printf "            \tdst IP\t%s\t(%s)\n" "${hostIP}" "${1}"
-printf "L4 Transport\tsrc port random, dst port 443 (https)\n"
-printf "\n"
-printf "At the next hop the MACs change. The IPs stay the same.\n"
+  if ! host_ip "$1" >/dev/null; then exit 1; fi
+  
+  gatewayMac=$(gateway_mac "$gatewayIP")
+  myMac=$(my_mac $(my_iface))
+  myIP=$(my_ip $(my_iface))
+  hostIP=$(host_ip "$1")
+  
+  printf "First frame for a request to %s\n" "$1"
+  printf "\n"
+  printf "L2 Data Link\tsrc MAC\t%s\t(maker prefix %s)\n" "${myMac}" "${myMac:0:8}"
+  printf "            \tdst MAC\t%s\t(gateway %s,maker prefix %s)\n" "${gatewayMac}" "${gatewayIP}" "${gatewayMac:0:8}"
+  printf "L3 Network  \tsrc IP\t%s\n" "${myIP}" 
+  printf "            \tdst IP\t%s\t(%s)\n" "${hostIP}" "${1}"
+  printf "L4 Transport\tsrc port random, dst port 443 (https)\n"
+  printf "\n"
+  printf "At the next hop the MACs change. The IPs stay the same.\n"
+  printf "=======================================================\n"
+
+  shift
+done
 
 exit 0
-
