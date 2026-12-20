@@ -1,66 +1,117 @@
 #!/usr/bin/env bash
 
-. $(dirname "$0")/lib.sh || exit 1
+. "$(dirname "$0")/lib.sh" || exit 1
 
 my_iface() {
-  echo $(ip route | grep 'default' | cut -d ' ' -f 5)
-  return 0
+  local iface
+  iface=$(ip route | grep 'default' | cut -d ' ' -f 5)
+  
+  if [[ -z $iface ]]; then
+    echo "No interface found">&2
+    return 1
+  else
+    echo "$iface"
+    return 0
+  fi
 }
 
 my_ip() {
-  echo $(ip a | grep -E "${1}([^:]|$)" | rev | cut -d ' ' -f 6 | rev | cut -d '/' -f 1)
-  return 0
+  local ip
+  ipINET=$(ip a show "$1" | grep -o 'inet [0-9.]*')
+  ip=${ipINET#inet }
+  
+  if [[ -z $ip ]]; then
+    echo "No IP found">&2
+    return 1
+  else
+    echo "$ip"
+    return 0
+  fi
 }
 
 my_mac() {
-  echo $(ip a | grep --after-context 1 "$1" | grep 'link/ether' | rev | cut -d ' ' -f 3 | rev)
-  return 0
+  local mac
+  mac=$(ip a show "$1" | grep 'link/ether' | rev | cut -d ' ' -f 3 | rev)
+
+  if [[ -z $mac ]]; then
+    echo "No mac found">&2
+    return 1
+  else 
+    echo "$mac"
+    return 0
+  fi
 }
 
 gateway_ip() {
-  echo $(ip route | grep 'default via' | cut -d ' ' -f 3)
-  return 0
+  local ip
+  ip=$(ip route | grep 'default via' | cut -d ' ' -f 3)
+  
+  if [[ -z $ip ]]; then
+    echo "No gateway ip">&2
+    return 1
+  else
+    echo "$ip"
+    return 0
+  fi
 }
 
 gateway_mac() { 
-  if is_up "$1"; then 
-    echo $(ip neigh | grep "$1" | cut -d ' ' -f 5)
-    return 0
-  else
+  local mac
+
+  is_up "$1"
+  mac=$(ip neigh | grep "$1" | cut -d ' ' -f 5)
+  
+  if [[ -z $mac ]]; then 
     echo "Gateway IP: ${1} cannot be reached">&2
     return 1
+  else
+    echo "$mac"
+    return 0
   fi
 }
 
 host_ip() {
-
-  if ping -c 1 "$1" >/dev/null 2>/dev/null; then
-    echo $(ping -c 1 "${1}" | grep -oE '[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}' | uniq)
-    return 0
+  local ip
+  local ipLineWithTail
+  local ipLine
+  
+  ipLine=$(ping -c 1 "$1" 2>/dev/null | head -n 1)
+  ipLineWithTail=${ipLine#*(}
+  ip=${ipLineWithTail%%)*}
+  
+  if [[ -z $ip ]]; then
+    echo "No IP address found: ${1}">&2
+    return 1
   else
-    echo $(ping -c 1 "${1}")>&2;
-    return 1;
+    echo "${ip}"
+    return 0
   fi
 }
 
-numArgs="$#"
-scriptName="$0"
-gatewayIP=$(gateway_ip)
+gatewayIP="$(gateway_ip)"
+gatewayMac="$(gateway_mac "$gatewayIP")"
+gatewayIFace="$(my_iface)"
+myMac="$(my_mac "$gatewayIFace")"
+myIP="$(my_ip "$gatewayIFace")"
 
 if [[ $# -eq "0" ]]; then echo "Usage: ${0##*/} HOST...">&2; exit 1; fi
-if ! gateway_mac "$gatewayIP" >/dev/null ; then exit 1; fi
   
-printf "=======================================================\n"
-
 while [[ $# -ne "0" ]]; do
 
-  if ! host_ip "$1" >/dev/null; then exit 1; fi
+  if ! host_ip "$1" >/dev/null; then 
+    printf "=======================================================\n"
+    shift
+    continue
+  fi
   
-  gatewayMac=$(gateway_mac "$gatewayIP")
-  myMac=$(my_mac $(my_iface))
-  myIP=$(my_ip $(my_iface))
   hostIP=$(host_ip "$1")
   
+  if [[ -z $gatewayMac && -z $myMac && -z $myIP && -z $gatewayIP ]]; then 
+    printf "=======================================================\n"
+    shift
+    continue
+  fi
+
   printf "First frame for a request to %s\n" "$1"
   printf "\n"
   printf "L2 Data Link\tsrc MAC\t%s\t(maker prefix %s)\n" "${myMac}" "${myMac:0:8}"
