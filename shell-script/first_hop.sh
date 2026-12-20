@@ -59,7 +59,7 @@ gateway_mac() {
   local mac
 
   is_up "$1"
-  mac=$(ip neigh | grep "$1" | cut -d ' ' -f 5)
+  mac=$(ip neigh show "$1" | grep "$1" | cut -d ' ' -f 5)
   
   if [[ -z $mac ]]; then 
     echo "Gateway IP: ${1} cannot be reached">&2
@@ -88,30 +88,27 @@ host_ip() {
   fi
 }
 
-gatewayIP="$(gateway_ip)"
-gatewayMac="$(gateway_mac "$gatewayIP")"
-gatewayIFace="$(my_iface)"
-myMac="$(my_mac "$gatewayIFace")"
-myIP="$(my_ip "$gatewayIFace")"
-
 if [[ $# -eq "0" ]]; then echo "Usage: ${0##*/} HOST...">&2; exit 1; fi
-  
+if ! gatewayIP="$(gateway_ip)"; then exit 1; fi
+if ! gatewayMac="$(gateway_mac "$gatewayIP")"; then exit 1; fi
+if ! gatewayIFace="$(my_iface)"; then exit 1; fi
+if ! myMac="$(my_mac "$gatewayIFace")"; then exit 1; fi
+if ! myIP="$(my_ip "$gatewayIFace")"; then exit 1; fi
+
+declare -i error
+error=0
+
 while [[ $# -ne "0" ]]; do
 
   if ! host_ip "$1" >/dev/null; then 
-    printf "=======================================================\n"
+    printf "=======================================================\n" 
+    (( error++ ))
     shift
     continue
   fi
   
   hostIP=$(host_ip "$1")
   
-  if [[ -z $gatewayMac && -z $myMac && -z $myIP && -z $gatewayIP ]]; then 
-    printf "=======================================================\n"
-    shift
-    continue
-  fi
-
   printf "First frame for a request to %s\n" "$1"
   printf "\n"
   printf "L2 Data Link\tsrc MAC\t%s\t(maker prefix %s)\n" "${myMac}" "${myMac:0:8}"
@@ -126,4 +123,8 @@ while [[ $# -ne "0" ]]; do
   shift
 done
 
-exit 0
+if [[ $error -eq "0" ]]; then
+  exit 0
+else
+  exit 1
+fi

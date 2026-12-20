@@ -4,7 +4,7 @@
     - Because example.com is located outside my network. In order to reach host outside my network, my host need to reach it through default gateway, which is a router on my network, so the default gateway must becomde my first destination hop. Hence the reason on why dst MAC belongs to my gateway.
 
 2. Do the same lookup by hand in PowerShell: your MAC and IP with *ipconfig /all*, the gateway's MAC with *arp -a*. Put the WSL and Windows values side by side. Why is WSL's dst MAC different from Windows's dst MAC?
-    - Because WSL is inside Windows network. So in order to reach example.com, it need to pass through WSL's router and pass through Windows's router. Then it will reach the internet at the end. On the other hand, Windows just need to pass through Windows's router only to reach the internet.
+    - Because WSL is inside Windows network. So in order to reach example.com, it need to pass through WSL's router (which is Windows itself) and pass through Windows's router. Then it will reach the internet at the end. On the other hand, Windows just need to pass through Windows's router only to reach the internet.
 
 | WSL/Windows   | Your MAC          | Your IP       | Gateway IP    | Gateway MAC       |
 |---------------|-------------------|---------------|---------------|-------------------|
@@ -21,8 +21,6 @@
 
 # Stretch Note
 
-L3 src IP will be the same as but src port will be picked randomly so it will changed for every card. Dst IP and port will be changed for every card too.
-L2 Data Link src MAC and dst MAC will be the same on every card.
-
-The reason is different host means different IP and port so every card will not have the same Dst IP and port. The rest will be the same.
+L3 src IP will be the same as but src port will be picked randomly so it will changed for every card. Dst port is 443 on every card as we assume that we will call it through HTTPS protocol (which using port 443). Dst IP is differ per target host that user choose.
+L2 Data Link src MAC and dst MAC will be the same on every card. Because we tried to communicate every host with the same host (my PC).
 
