@@ -59,7 +59,7 @@ gateway_mac() {
   local mac
 
   is_up "$1"
-  mac=$(ip neigh show "$1" | grep "$1" | cut -d ' ' -f 5)
+  mac=$(ip neigh show "$1" | cut -d ' ' -f 5)
   
   if [[ -z $mac ]]; then 
     echo "Gateway IP: ${1} cannot be reached">&2
@@ -98,16 +98,16 @@ if ! myIP="$(my_ip "$gatewayIFace")"; then exit 1; fi
 declare -i error
 error=0
 
+printf "=======================================================\n" 
+
 while [[ $# -ne "0" ]]; do
 
-  if ! host_ip "$1" >/dev/null; then 
+  if ! hostIP=$(host_ip "$1"); then
     printf "=======================================================\n" 
     (( error++ ))
     shift
     continue
   fi
-  
-  hostIP=$(host_ip "$1")
   
   printf "First frame for a request to %s\n" "$1"
   printf "\n"

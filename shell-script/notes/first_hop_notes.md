@@ -22,5 +22,5 @@
 # Stretch Note
 
 L3 src IP will be the same as but src port will be picked randomly so it will changed for every card. Dst port is 443 on every card as we assume that we will call it through HTTPS protocol (which using port 443). Dst IP is differ per target host that user choose.
-L2 Data Link src MAC and dst MAC will be the same on every card. Because we tried to communicate every host with the same host (my PC).
+L2 Data Link src MAC and dst MAC will be the same on every card. Because we tried to communicate to other host on another network so src MAC will be out PC NIC and dst MAC will be gateway NIC.
 
