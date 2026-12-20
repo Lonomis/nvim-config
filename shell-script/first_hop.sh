@@ -80,7 +80,6 @@ host_ip() {
   ip=${ipLineWithTail%%)*}
   
   if [[ -z $ip ]]; then
-    echo "No IP address found: ${1}">&2
     return 1
   else
     echo "${ip}"
@@ -103,6 +102,7 @@ printf "=======================================================\n"
 while [[ $# -ne "0" ]]; do
 
   if ! hostIP=$(host_ip "$1"); then
+    echo "No IP address found: ${1}">&2
     printf "=======================================================\n" 
     (( error++ ))
     shift
