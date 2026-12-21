@@ -1,0 +1,8 @@
+printf("alice is 23\n");
+printf("bob is 31\n");
+printf("carol is 27\n");
+printf("dave is 45\n");
+printf("erin is 19\n");
+printf("frank is 38\n");
+printf("grace is 52\n");
+printf("henry is 29\n");
