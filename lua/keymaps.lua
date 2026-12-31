@@ -8,4 +8,12 @@ vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Move between splits (right)" })
 vim.keymap.set("n", "<leader>q", "ZZ", { desc = "Exit" })
 vim.keymap.set("n", "<leader>|", "<cmd>vs<CR>", { desc = "Split screen vertically" })
 vim.keymap.set("n", "<leader>_", "<cmd>sp<CR>", { desc = "Split screen horizontally" })
+vim.keymap.set("i", "{<CR>}", "{}<left><CR><CR><up><tab>", { desc = "Create block of { } with multiple lines" })
+vim.keymap.set("i", "{}", "{}<left>", { desc = "Create block of { }" })
+vim.keymap.set("i", "()", "()<left>", { desc = "Create block of ( )" })
+vim.keymap.set("i", "[]", "[]<left><CR><CR><up><tab>", { desc = "Create block of [ ]" })
+vim.keymap.set("i", "\"\"", "\"\"<left>", { desc = "Create block of \" \"" })
+vim.keymap.set("i", "<>", "<><left>", { desc = "Create block of < >" })
+vim.keymap.set("i", "<C-c>", "<Esc>", { desc = "Leave insert mode" })
+
 
