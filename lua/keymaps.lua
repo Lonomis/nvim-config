@@ -15,5 +15,6 @@ vim.keymap.set("i", "[]", "[]<left>", { desc = "Create block of [ ]" })
 vim.keymap.set("i", "\"\"", "\"\"<left>", { desc = "Create block of \" \"" })
 vim.keymap.set("i", "<>", "<><left>", { desc = "Create block of < >" })
 vim.keymap.set("i", "<C-c>", "<Esc>", { desc = "Leave insert mode" })
+vim.keymap.set("i", "\'\'", "\'\'<left>", { desc = "Create block of \' \'" })
 
 
